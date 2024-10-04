@@ -2,6 +2,8 @@
 
 Looking to learn more about the map generators? Below I've got a bunch of examples and explanations on working with the generators and their properties.
 
+
+## Basic Example
 Lets start with making a square map.
 ![Pasted image 20240929152329](https://github.com/user-attachments/assets/a46a1f0c-0868-4d0c-89c3-7c40dabe2963)
 
@@ -31,6 +33,8 @@ Killer, looks like the most complicated game of tetris
 
 
 Lets bump the noise back up and then crank up the generation limit
+
+## Mixed Noise & Generation Examples
 ### .8 Noise
 #### Gen 0
 ![Pasted image 20240929161338](https://github.com/user-attachments/assets/216b85cc-e8eb-4ffa-8441-e26820ee1077)
