@@ -3,7 +3,7 @@
 Looking to learn more about the map generators? Below I've got a bunch of examples and explanations on working with the generators and their properties.
 
 
-## Basic Example
+# Basic Example
 Lets start with making a square map.
 ![Pasted image 20240929152329](https://github.com/user-attachments/assets/a46a1f0c-0868-4d0c-89c3-7c40dabe2963)
 
@@ -34,50 +34,50 @@ Killer, looks like the most complicated game of tetris
 
 Lets bump the noise back up and then crank up the generation limit
 
-## Mixed Noise & Generation Examples
-### .8 Noise
-#### Gen 0
+# Mixed Noise & Generation Examples
+
+.8 Noise; Gen 0
 ![Pasted image 20240929161338](https://github.com/user-attachments/assets/216b85cc-e8eb-4ffa-8441-e26820ee1077)
 
-#### Gen 1
+.8 Noise; Gen 1
 ![Pasted image 20240929161423](https://github.com/user-attachments/assets/fe9c7870-c24c-48a2-99ab-99c01dccd2af)
 
 
-#### Gen 2
+.8 Noise Gen 2
 ![Pasted image 20240929161549](https://github.com/user-attachments/assets/fc773406-d4b3-4d64-99fc-ea17a93c8000)
 
 
-#### Gen 3
+.8 Noise; Gen 3
 ![Pasted image 20240929161643](https://github.com/user-attachments/assets/27135319-6971-45a9-9e69-8b482736c133)
 
-#### Gen 4
+.8 Noise; Gen 4
 ![Pasted image 20240929161722](https://github.com/user-attachments/assets/fc548cd9-e7e4-44ff-af31-9159a45cc4e1)
 
 
-#### Gen 7
+.8 Noise; Gen 7
 ![Pasted image 20240929161957](https://github.com/user-attachments/assets/805a16b2-e998-4e4a-98af-6593cf54f65d)
 
 oooh, secret dinosaur head in the top left corner. I kind of view the map generations as looking like gas bubbles. The more generations that go by, the kind of bigger the gas bubbles get. On god, been writing this for a bit now and I've yet to try inversing the air and dirt to see a difference.
 
 
-#### Inverse Gen 7
+Inverse; .8 Noise; Gen 7
 ![Pasted image 20240929212915](https://github.com/user-attachments/assets/94c49ac6-f148-4d3a-92f1-db96349bb63e)
 
 
 
-#### Gen 4
+Inverse; .8 Noise; Gen 4
 ![Pasted image 20240929213037](https://github.com/user-attachments/assets/ea8669c6-9606-4400-9984-a1301012b950)
 
 
-#### Gen 3
+Inverse; .8 Noise; Gen 3
 ![Pasted image 20240929213110](https://github.com/user-attachments/assets/2ad5a57f-3b91-48e5-939c-e379d8727352)
 
 
-#### Gen 2
+Inverse; .8 Noise; Gen 2
 ![Pasted image 20240929213140](https://github.com/user-attachments/assets/49dbffeb-7874-4e75-b882-af7c2859018f)
 
 
-#### Gen 1
+Inverse; .8 Noise; Gen 1
 ![Pasted image 20240929213219](https://github.com/user-attachments/assets/9d11e3dd-dfdc-447f-afe2-4c9b1e06f027)
 
 I dooooont think I can really describe it, but i like the inverse better generally?? I'd like mining to be secondary from general exploration and combat. so the more open looking maps in inverse generation 3&4 seem like better maps for running around in. Ill make note, but honestly this inverse part i've literally only just done so the rest is gonna be closer to the one of the first in gen3-7
@@ -85,7 +85,7 @@ I dooooont think I can really describe it, but i like the inverse better general
 
 "Big deal" I hear you say. "bunch of green dots (and some yellow but pretend you didnt see that!) in a square, whateeeeever." Well lets add somethin neeew
 
-### Not All Dirt
+# Layers and Non-Dirt
 I want to steal Core keepers very nice, very simple, consistent, circular dungeon tier system. Where the further you get from the center, the more difficult and dangerous the environment becomes. Here's an example map
 ![Pasted image 20240929215018](https://github.com/user-attachments/assets/4a729fce-e16a-413f-94b2-5c856bc18e3f)
 
@@ -99,7 +99,6 @@ im a god
 So since this is ultimately a PvP and not a PvE, I needed players to need to head towards a singluar point instead of always exploring out. Like a storm cloud in fortnight. So when I first implemented these layers a while ago (when first adding new blocks), I had it pretty hard coded. Find the center, a block less then 10 blocks from center was stone, then clay, then dirt. But I wanted/need this to be more flexible, so ive implemented that
 
 
-#### Make if thiccer
 ![Pasted image 20240929152654](https://github.com/user-attachments/assets/dc5004c6-da73-41da-9074-9cc8aebf70f5)
 ![Pasted image 20240929163155](https://github.com/user-attachments/assets/3288cd2f-c05d-40c6-bdac-4d4bb4b9d3dd)
 
@@ -125,7 +124,7 @@ I can control the placement
 
 And why exactly do I need this? Well I'd like there to be varying map sizes, various endgame objectives, and since this is a PvP I'd like to mirror the map on either axis to provide equal opportunity for each player. And by being able to move this core I can get some interesting lookin maps.
 
-### Mirroring
+## Mirroring
 Mirror on X
 ![Pasted image 20240929200801](https://github.com/user-attachments/assets/c52706cd-edc1-44bc-b5cd-59805d80c289)
 
@@ -148,7 +147,7 @@ Fantastic. One TODO for the future might be to control the ratio on how much of 
 
 
 
-### Resources
+# Resources
 ![Pasted image 20240929164603](https://github.com/user-attachments/assets/c3da4dd9-8cdc-4d7b-9ccc-a645319fb233)
 Alrighty, so we've got the map, the cores, now what should the players be doing? We need to pepper some resources around the map for players to mine up. So far I've added coal. I decided to use a simple "Hulk" strategy for laying down resources. 
 What does that mean? Well imagine a map like above has been created, a little lad is placed randomly within the bounds of the map. I refer to these lads as ResourceSeeders. Once placed, they will pick a random direction to move in, and move to that spot. Any cell that the resourceSeeder has been in will be considered that seeders resource when the map is actually instantiated. Here's an example below.
